@@ -20,7 +20,7 @@ End-to-end **Business & Data Analyst** case study analyzing **550,000 retail ban
 - **Class Imbalance Handling:** Addressed a **0.89%** baseline fraud rate using `themis::step_smote` inside a `tidymodels` recipe comparing **Random Forest (`ranger`)** and **Binomial Logistic Regression (`glm`)**.
 - **Diagnostic Honesty (`05_visuals/`):** Documented that standalone `account_type` odds ratios cross `1.0`, `credit_score` quartiles match across `At Risk` and `Champion` (median ~`600`), and predicted probabilities cluster tightly around `0.76`–`0.785`—motivating rule-based RFM tiering alongside stronger behavioral features.
 
-## How to Run Locally
+## How to Run Locally:
 1. Clone this repository:
    ```bash
    git clone https://github.com/brindamjune/Bank-transactions-customer-churn-fraud-detection.git
