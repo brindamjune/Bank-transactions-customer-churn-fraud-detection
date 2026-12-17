@@ -1,48 +1,29 @@
 # Bank Transaction Churn Prediction & Risk Analytics
 
-## 📌 Business Overview
-Customer churn and fraud detection are critical challenges in the financial services sector. This project builds an end-to-end predictive and exploratory data analytics pipeline using a dataset of **550,000 retail banking transactions (2019-2024)**. By processing transactional features like transaction hours, credit scores, and account types, this project enables financial institutions to segment customers, perform **RFM (Recency, Frequency, Monetary) value modeling**, and deploy proactive retention strategies before churn occurs.
+End-to-end **Business & Data Analyst** case study analyzing **550,000 retail banking transactions (2019–2024)** across **79,916 unique customer profiles** using R (`tidyverse`, `tidymodels`, `themis`). Combines formal Business Analysis deliverables (BRD, Agile user stories, As-Is/To-Be Mermaid workflows, data dictionary, and validation gates) with RFM value scoring, K-Means clustering, and imbalance-aware risk modeling.
 
-## 🌟 Key Features
+## Repository Map
 
-* **End-to-End Data Pipeline:** Cleaned and processed a high-volume transactional dataset containing over **550,000 observations** using the R `tidyverse` ecosystem.
-* **RFM Value Engineering:** Transitioned raw timestamp data into actionable **Recency, Frequency, and Monetary (RFM) scores** for 79,916 unique customer profiles, establishing an institutional value hierarchy.
-* **Customer Behavioral Segmentation:** Scaled and modeled spending variables using the **K-Means Clustering algorithm** to segment the bank's user base into 4 distinct, targetable client archetypes.
-* **Class Imbalance Optimization (`SMOTE`):** Addressed a severe real-world data skew (**only 0.89% of transactions were flagged as fraud**) by implementing Synthetic Minority Over-sampling via the `themis` library to prevent predictive model bias.
-* **Predictive Churn Risk Analytics:** Implemented and compared Random Forest Classification (`ranger`) and Binomial Logistic Regression (`glm`) within the `tidymodels` framework to map out the odds ratios of account closures.
-* **Geographic Value Mapping:** Aggregated local operational volumes across Indian states to identify and isolate regional spending concentrations.
+| Folder / File | Purpose |
+| :--- | :--- |
+| `01_business_analysis/BRD_churn_and_fraud.md` | Business problem, scope, stakeholders, and functional/non-functional requirements |
+| `01_business_analysis/user_stories.md` | Agile user stories and Given/When/Then acceptance criteria |
+| `02_process_flows/churn_fraud_workflow.md` | As-Is and To-Be Mermaid workflow diagrams and team handoff rules |
+| `03_data/data_dictionary.md` | Source schema, derived RFM/cluster fields, and pre-modeling quality checklist |
+| `04_validation/validation_and_model_evaluation.md` | Reconciliation gates (`DQ-01`–`DQ-05`) and `yardstick` evaluation protocol |
+| `05_visuals/` | Exported notebook charts and diagnostic takeaways |
+| `bank-transactions-customer-churn-fraud-detection.ipynb` | Full R analysis and modeling notebook |
 
+## Key Analytical Highlights
+- **Data Volume & Grain:** Cleaned **550,000** transactions (`2019–2024`) and aggregated customer metrics across **79,916** unique profiles.
+- **Customer Value & Segmentation:** Built a **15-point RFM score** (`Recency`, `Frequency`, `Monetary`) separating `Champion` clients from `At Risk` and dormant accounts, paired with **4-cluster K-Means** segmentation on scaled spending features.
+- **Class Imbalance Handling:** Addressed a **0.89%** baseline fraud rate using `themis::step_smote` inside a `tidymodels` recipe comparing **Random Forest (`ranger`)** and **Binomial Logistic Regression (`glm`)**.
+- **Diagnostic Honesty (`05_visuals/`):** Documented that standalone `account_type` odds ratios cross `1.0`, `credit_score` quartiles match across `At Risk` and `Champion` (median ~`600`), and predicted probabilities cluster tightly around `0.76`–`0.785`—motivating rule-based RFM tiering alongside stronger behavioral features.
 
-## 🛠️ Data & Technical Toolbox
-* **Core Analytics Platform:** [R Tooling](https://r-project.org) using `tidyverse`, `readxl`, and `lubridate`
-* **Machine Learning Pipeline:** [Tidymodels Framework](https://tidymodels.org) including `rsample`, `recipes`, `parsnip`, and `workflows`
-* **Class Imbalance Handling:** [Themis Package](https://r-project.org) (`step_smote`) to optimize heavily skewed fraud profiles
-* **Models Evaluated:** Random Forest Classification (`ranger`) and Binomial Logistic Regression (`glm`)
-* **Analytical Techniques:** K-Means Clustering, RFM Value Modeling, and Geographic Spending Distribution mapping
-
-## 📊 Key Results & Business Value
-
-### 1. Customer Value & Behavioral Modeling
-* **RFM Value Engineering:** Grouped transactional data by unique client IDs to model **Recency, Frequency, and Monetary parameters** across 79,916 distinct accounts.
-* **Tiered Value Scoring:** Established a standardized 15-point RFM score mapping system to filter top-tier premium clients ("Champions") from dormant profiles.
-* **K-Means Cluster Profiling:** Standardized and scaled spending behavioral matrices to segment bank clients into 4 actionable operational profiles.
-
-### 2. Risk Mitigation & Fraud Prediction
-* **Class Imbalance Optimization:** Handled a severe baseline class imbalance (**only 0.89% of historical cases flagged as fraud**) using Synthetic Minority Over-sampling (`SMOTE`).
-* **Risk Driver Analytics:** Executed a Binomial Logistic Regression model to identify features driving customer risk profiles.
-* **Statistically Significant Findings:** Uncovered high-confidence feature values (p < 2e-16) demonstrating strong predictive correlations across distinct product account types.
-
-## 🗂️ Project Structure
-* `indian_banking_transactions.csv`: Raw data covering bank transaction timelines, credit profiles, loan status flags, and transaction modes.
-* `Banking_transactions_churn.ipynb`: Comprehensive notebook executing data preprocessing, exploratory boxplots, value clustering matrices, and random forest validation.
-
-## 🚀 How to Run the Project
-1. **Clone the Repository:**
+## How to Run Locally
+1. Clone this repository:
    ```bash
    git clone https://github.com
    ```
-2. **Download the Dataset:**
-   Download the transaction history from [Kaggle Dataset Hub]([https://kaggle.com](https://www.kaggle.com/datasets/brindamjune/indian-banking-transactions-2019-to-2024)) and place the source file in your designated input directory.
-3. **Execute the Pipeline:**
-   Open the development environment, install the required packages (`tidymodels`, `themis`, `tidyverse`), and run `Banking_transactions_churn.ipynb`.
-
+2. Download `indian_banking_transactions.csv` from Kaggle and place it in your local input folder.
+3. Install `tidyverse`, `readxl`, `lubridate`, `tidymodels`, `themis`, `ranger`, and `yardstick`, then run `bank-transactions-customer-churn-fraud-detection.ipynb`.
