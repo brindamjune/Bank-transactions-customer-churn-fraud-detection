@@ -23,7 +23,15 @@ End-to-end **Business & Data Analyst** case study analyzing **550,000 retail ban
 ## How to Run Locally
 1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/brindamjune/Bank-transactions-customer-churn-fraud-detection.git
+   cd Bank-transactions-customer-churn-fraud-detection
    ```
-2. Download `indian_banking_transactions.csv` from Kaggle and place it in your local input folder.
-3. Install `tidyverse`, `readxl`, `lubridate`, `tidymodels`, `themis`, `ranger`, and `yardstick`, then run `bank-transactions-customer-churn-fraud-detection.ipynb`.
+2. Download `indian_banking_transactions.csv` from Kaggle (`brindamjune/indian-banking-transactions-2019-to-2024`) using Python (`kagglehub`), then place it in your local input folder:
+   ```python
+   import kagglehub
+
+   path = kagglehub.dataset_download("brindamjune/indian-banking-transactions-2019-to-2024")
+   print("Path to dataset files:", path)
+   ```
+3. Install `tidyverse`, `readxl`, `lubridate`, `tidymodels`, `themis`, `ranger`, and `yardstick` in R, update the CSV path if needed, and run `bank-transactions-customer-churn-fraud-detection.ipynb`.
+
